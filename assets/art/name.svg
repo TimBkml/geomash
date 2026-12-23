@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" fill="none">
+  <defs>
+    <g id="islands" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M103 32 108 24 118 26 121 20 134 22 141 17 158 20 160 26 170 27 170 36 162 33 154 36 148 45 152 51 155 57 167 66 178 65 173 70 189 80 192 86 187 86 181 81 176 82 173 89 178 91 175 96 165 101 159 99 165 92 161 85 155 78 145 77 142 71 130 66 122 56 119 48 112 46 105 50 99 44 103 41 98 37Z"/>
+      <path d="m107 72 8 6-1 16-8 3-1-18Zm24 31 16 1 11-3-7 12-9-2Z"/>
+    </g>
+    <linearGradient id="island" x2=".3" y2="1"><stop stop-color="#a1e970"/><stop offset="1" stop-color="#30bf86"/></linearGradient>
+    <rect id="input" width="100" height="31" rx="8"/>
+  </defs>
+  <path d="M57 45c23-23 74-33 113-20s62 37 44 60-77 35-119 22S33 68 57 45Z" fill="#96e2ee" opacity=".41"/>
+  <g stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+    <path d="M49 55q5 6 10 0 5 6 10 0 5 6 10 0m-24 9q5 6 10 0 5 6 10 0m118-14q5 6 10 0 5 6 10 0 5 6 10 0m-11 36q5 6 10 0 5 6 10 0"/>
+  </g>
+  <g transform="translate(9 -4) scale(1.02)">
+    <use href="#islands" y="6" fill="#11928d" stroke="#11928d"/>
+    <use href="#islands" y="3" fill="#38b78e" stroke="#38b78e"/>
+    <use href="#islands" fill="url(#island)" stroke="#5dce71"/>
+    <path d="m107 34 4-5 9 2 4-5 9 1 8-5 10 1" stroke="#cef583" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(50 89) scale(.96)">
+    <use href="#input" y="4" fill="#32a9bc" opacity=".44"/>
+    <use href="#input" fill="white" stroke="#5f6be5" stroke-width="2.6"/>
+    <path d="M14 20h12m8 0h12m8 0h12" stroke="#7e8bb7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M76 7h8m-4 0v17m-4 0h8" stroke="#6846ed" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M206 12q2 10 10 11-8 2-10 11-2-9-10-11 8-1 10-11ZM91 26q2 6 8 8-6 2-8 8-1-6-7-8 6-2 7-8Z" fill="#ffb423"/>
+  <circle cx="76" cy="31" r="3" fill="white"/><circle cx="220" cy="71" r="3" fill="white"/>
+</svg>

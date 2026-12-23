@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" fill="none">
+  <defs>
+    <path id="map" d="m76 50 42-11 45 12 41-11 23 68-62 15-49-14-62 12Z"/>
+    <linearGradient id="pin" x1=".2" y1=".1" x2=".95" y2="1">
+      <stop stop-color="#ff7060"/><stop offset=".44" stop-color="#ff344f"/><stop offset="1" stop-color="#ed1c44"/>
+    </linearGradient>
+    <path id="marker" d="M140 10c17 0 29 12 29 28 0 18-21 43-27 49q-2 2-4 0c-6-6-27-31-27-49 0-16 12-28 29-28Z"/>
+    <clipPath id="paper"><use href="#map"/></clipPath>
+  </defs>
+  <ellipse cx="141" cy="122" rx="88" ry="7" fill="#b35138" opacity=".14"/>
+  <path d="M53 28q2 11 11 13-9 2-11 13-2-11-11-13 9-2 11-13ZM223 47q1 8 9 10-8 1-9 10-1-9-9-10 8-2 9-10Z" fill="#ffaf2b"/>
+  <path d="M178 14q2 7 8 9-6 2-8 9-1-7-8-9 7-2 8-9ZM42 72q2 7 8 9-6 2-8 9-1-7-8-9 7-2 8-9Z" fill="#fff"/>
+  <use href="#map" y="4" fill="#cea189" stroke="#cea189" stroke-width="4" stroke-linejoin="round"/>
+  <g clip-path="url(#paper)">
+    <use href="#map" fill="#a2e66e"/>
+    <path d="m81 59 51 24-16 31-61 7 3-32Zm89 52 21-45 33 12 3 35-61 8Z" fill="#62ce8a"/>
+    <path d="M47 93q43 11 57-21c17-40 70 27 81-2q3-11 28-17" stroke="#67c9ff" stroke-width="13"/>
+    <path d="m173 45-18 46 34 31M52 112l59-12 68-10 37-30M79 39l34 68m1-64 8 33 51 26 37-9" stroke="#fffcdd" stroke-width="5"/>
+    <path fill="#124885" opacity=".21" d="m118 39-2 70 49 14-2-72Z"/>
+  </g>
+  <use href="#map" stroke="white" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m118 40-2 68m47-56 2 69" stroke="white" opacity=".64" stroke-width="2.5"/>
+  <ellipse cx="140" cy="89" rx="16" ry="5" fill="#1e5b7f" opacity=".4"/>
+  <use href="#marker" y="3" fill="#c91e48"/>
+  <use href="#marker" fill="url(#pin)"/>
+  <circle cx="140" cy="39" r="13.8" fill="#c81c44"/>
+  <circle cx="140" cy="40.5" r="12" fill="white"/>
+  <path d="M119 34q3-13 16-16" stroke="#ffaea0" stroke-linecap="round" stroke-width="4"/>
+</svg>

@@ -1,0 +1,221 @@
+#fusion-game {
+  max-width: 1032px;
+  margin-inline: auto;
+  --amber: #97500d;
+  --amber-bg: #fff3da;
+}
+[data-theme="dark"] #fusion-game { --amber: #ffcc78; --amber-bg: #49382d; }
+#fusion-title, #fusion-question { outline: none; }
+#fusion-back, #fusion-help, #fusion-close { width: 44px; min-height: 44px; padding: 0; }
+.fusion-toggle, .fusion-toggle button, #fusion-submit,
+.fusion-progress, .mix-entry, .mix-label, .mix-swatches, .mix-solution, .fusion-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fusion-toggle {
+  padding: 4px;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.fusion-toggle button {
+  justify-content: center;
+  border-radius: 11px;
+  min-height: 36px;
+  font-size: .94rem;
+  font-weight: 850;
+  color: var(--muted);
+  padding: 0 15px;
+}
+.fusion-toggle button:hover, .fusion-toggle [aria-pressed="true"] {
+  color: var(--purple);
+  background: var(--lavender);
+}
+.fusion-toggle .icon { width: 18px; height: 18px; }
+.fusion-panel { display: grid; grid-template-columns: 1.03fr 1fr; }
+#fusion-stage {
+  border-radius: 25px 0 0 25px;
+  background: url("../assets/art/fusion-sky.svg") center / 100% auto no-repeat,
+    linear-gradient(135deg, var(--sky), var(--lavender) 65%, var(--panel-end, #e0d9ff));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 0;
+  gap: 34px;
+}
+[data-theme="dark"] #fusion-stage { --panel-end: #302a53; }
+#fusion-date, #fusion-size {
+  background-color: var(--surface);
+  border: 0;
+  box-shadow: 0 3px 9px #24185b0c;
+}
+#fusion-date {
+  color: var(--purple);
+  border-radius: 24px;
+  font-size: .93rem;
+  font-weight: 850;
+  padding: 10px 18px;
+}
+#fusion-date { color: var(--ink); background: color-mix(in srgb, var(--surface) 68%, transparent); }
+#fusion-zoom {
+  width: min(72%, 370px);
+  position: relative;
+  cursor: zoom-in;
+}
+#fusion-zoom .icon {
+  position: absolute;
+  right: -9px;
+  bottom: -9px;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  color: var(--purple);
+  background: var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px #24185b29;
+}
+#fusion-flag {
+  width: 100%;
+  aspect-ratio: 3/2;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 3px 6px #22165614, 0 16px 27px #26115626;
+  overflow: hidden;
+}
+#fusion-play { min-width: 0; padding: 32px 38px; align-self: center; }
+.fusion-progress { justify-content: space-between; font-size: .93rem; font-weight: 820; color: var(--muted); }
+#fusion-lives { display: flex; gap: 5px; font: 1.52rem/1 "Segoe UI Symbol", sans-serif; color: #ef4870; }
+#fusion-lives .used { color: var(--line); }
+#fusion-question, #fusion-dialog-title, #fusion-log h2 {
+  font-weight: 950;
+  line-height: 1.2;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+#fusion-question { font-size: clamp(1.32rem, 2.25vw, 1.7rem); margin: 15px 0 20px; }
+#fusion-question.won { color: var(--green); }
+#fusion-fields { display: grid; gap: 14px; }
+.mix-field { min-width: 0; }
+.mix-label { font-weight: 870; font-size: .94rem; margin-bottom: 5px; }
+.mix-disambiguation { font-size: .85rem; color: var(--muted); }
+.mix-swatches { gap: 3px; }
+.mix-swatches i { width: 14px; aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px #50506840; }
+.mix-entry { position: relative; }
+.mix-input, .mix-solution {
+  padding: 0 14px;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 13px;
+  font: inherit;
+  font-weight: 750;
+  color: var(--ink);
+  border: 2px solid var(--line);
+  background: var(--surface);
+}
+.mix-input::placeholder { color: var(--muted); font-weight: 620; }
+.mix-input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px var(--lavender); }
+.mix-input[aria-invalid="true"] { border-color: var(--red); }
+.mix-options {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 5px);
+  inset-inline: 0;
+  max-height: 190px;
+  padding: 4px;
+  margin: 0;
+  overflow: auto;
+  list-style: none;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 10px 28px #15214c25;
+}
+.mix-options li { padding: 9px 10px; cursor: pointer; border-radius: 9px; font-weight: 770; }
+.mix-options.above, .mix-field:last-child .mix-options { top: auto; bottom: calc(100% + 5px); }
+.mix-options li:hover, .mix-options [aria-selected="true"] { background: var(--lavender); color: var(--purple); }
+.mix-solution { gap: 12px; color: var(--purple); background: var(--lavender); border-color: transparent; padding-block: 6px; }
+.mix-solution .flag { width: 43px; height: 29px; }
+.mix-solution span { margin-left: auto; font-size: .86rem; font-weight: 900; }
+.mix-solution.right span { font-size: 1.15rem; }
+.mix-hint, #fusion-tomorrow, .mix-response { display: block; font-size: .86rem; margin-top: 6px; color: var(--muted); }
+.mix-hint { color: var(--purple); font-weight: 760; }
+.mix-response { padding: 4px 10px; font-weight: 790; border-radius: 8px; width: fit-content; }
+#fusion-error, #fusion-message { margin-top: 12px; font-size: .95rem; font-weight: 750; color: var(--muted); }
+#fusion-error { color: var(--red); }
+#fusion-submit, #fusion-next, #fusion-new-day { width: 100%; margin-top: 21px; }
+#fusion-tomorrow { text-align: center; margin-top: 15px; }
+#fusion-log { padding: 23px 30px; margin-top: 20px; }
+#fusion-log h2 { font-size: 1.28rem; }
+#fusion-entries { padding: 0; list-style: none; margin: 14px 0 0; }
+.mix-log-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.mix-guess { display: grid; flex: 1 1 130px; gap: 1px; border-radius: 13px; padding: 9px 13px; }
+.mix-guess small, .mix-guess span { font-size: .83rem; }
+.mix-guess strong { font-weight: 900; }
+#fusion-game .right { color: var(--green); background: var(--green-bg); }
+#fusion-game .wrong { color: var(--red); background: var(--red-bg); }
+#fusion-game .misplaced { color: var(--amber); background: var(--amber-bg); }
+#fusion-dialog {
+  width: min(775px, calc(100vw - 28px));
+  max-height: 88dvh;
+  padding: 0 25px 25px;
+  border-radius: 23px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  scroll-padding-top: 85px;
+}
+#fusion-dialog::backdrop { background: #17153885; }
+#fusion-dialog:has(#fusion-guide:not([hidden])) { max-width: 550px; }
+.fusion-dialog-head {
+  position: sticky;
+  top: 0;
+  padding: 18px 0 10px;
+  justify-content: space-between;
+  background: var(--surface);
+}
+#fusion-dialog-title { font-size: 1.43rem; }
+#fusion-guide p { color: var(--muted); margin: 12px 0; }
+#fusion-detail { display: flex; align-items: center; justify-content: space-around; padding: 14px 0; }
+#fusion-detail svg { width: 62%; border-radius: 5px; box-shadow: 0 2px 12px #24234825; }
+#fusion-detail svg + svg { width: 30%; border-radius: 50%; }
+@media (max-width: 960px) {
+  #fusion-play { padding: 27px 24px; }
+  #fusion-stage { gap: 28px; }
+  #fusion-zoom { width: 78%; }
+}
+@media (max-width: 760px) {
+  #fusion-game { max-width: 570px; }
+  #fusion-game .game-tools { display: grid; grid-template-columns: 40px 1fr 40px; }
+  #fusion-variant { grid-column: 1 / -1; grid-row: 2; }
+  #fusion-variant button { flex: 1; padding-inline: 4px; font-size: .9rem; }
+  #fusion-back, #fusion-help, #fusion-close { width: 40px; min-height: 40px; }
+  .fusion-panel { grid-template-columns: minmax(0, 1fr); }
+  #fusion-stage { padding: 10px 0; border-radius: 18px 18px 0 0; gap: 9px; background-size: 100% 100%, cover; }
+  #fusion-zoom { width: clamp(157px, 51vw, 244px); }
+  #fusion-detail { flex-direction: column; gap: 20px; }
+  #fusion-detail svg { width: 97%; }
+  #fusion-detail svg + svg { width: 50%; }
+  #fusion-date { padding: 5px 13px; font-size: .8rem; }
+  #fusion-size { padding: 3px; }
+  #fusion-size button { min-height: 31px; font-size: .85rem; }
+  #fusion-play { padding: 16px 19px 20px; }
+  #fusion-question { margin: 9px 0 13px; font-size: 1.26rem; }
+  .fusion-progress, .mix-label { font-size: .87rem; }
+  .mix-label { margin-bottom: 3px; }
+  #fusion-fields { gap: 10px; }
+  .mix-input, .mix-solution { min-height: 44px; }
+  #fusion-submit, #fusion-next { margin-top: 15px; }
+  #fusion-log { padding: 16px; }
+  .mix-log-row { gap: 6px; }
+  .mix-guess { flex-basis: 80px; padding: 8px; font-size: .89rem; overflow-wrap: anywhere; }
+  .mix-guess small, .mix-guess span { font-size: .72rem; }
+  #fusion-dialog { padding-inline: 14px; }
+  #fusion-dialog-title { font-size: 1.2rem; }
+}
+@media (max-width: 440px) {
+  #fusion-play { padding-inline: 14px; }
+  #fusion-question { font-size: 1.13rem; }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" fill="none">
+  <defs>
+    <linearGradient id="blue" x2=".3" y2="1"><stop stop-color="#3199f1"/><stop offset="1" stop-color="#1260ce"/></linearGradient>
+    <linearGradient id="red" x2=".3" y2="1"><stop stop-color="#ff656a"/><stop offset="1" stop-color="#f42e4c"/></linearGradient>
+    <path id="piece1" d="M10 0h16c11 0-2-8 4-16 4-7 16-7 20 0 6 8-7 16 4 16h20v22c0 11 9-3 18 2 11 6 9 23-3 25-8 2-15-9-15 1v22H10Q0 72 0 62V10Q0 0 10 0Z"/>
+    <path id="piece2" d="M0 0h62Q72 0 72 10v16c0 11 10-4 19 3 7 5 7 17 0 22-9 6-19-9-19 2v9q0 10-10 10H0V56c0-7 4 1 14-1 20-5 18-33 1-37-11-2-15 5-15-1Z"/>
+    <path id="spark" d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z"/>
+  </defs>
+  <ellipse cx="139" cy="122" rx="66" ry="6" fill="#8950d1" opacity=".13"/>
+  <path d="M123 18 131 35 141 24l5 13 25-12-8 30 55-2-25 20 35 22-48-8 4 24-31-13-9 27-16-22-21 7 5-20-62 12 39-35-27-4 44-16-3-18 17 9Z" fill="white" opacity=".8"/>
+  <g transform="translate(58 53) rotate(-12)">
+    <use href="#piece1" y="6" fill="#1746ad"/>
+    <use href="#piece1" fill="url(#blue)"/>
+    <path d="M23 0h14v72H23ZM0 29h74v14H0Z" fill="#ffda31"/>
+    <path d="M5 18v-8q0-5 6-5h10M36-15q5-4 10 1" stroke="#a9d8ff" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M23 72h14v6H23Z" fill="#eba012"/>
+  </g>
+  <g transform="translate(137 36) rotate(5)">
+    <use href="#piece2" y="6" fill="#bc2053"/>
+    <use href="#piece2" fill="url(#red)"/>
+    <path d="M44 16v39M25 35.5h38" stroke="white" stroke-width="13"/>
+    <path d="M8 5h45m6 0h3q5 0 5 6" stroke="#ffaba8" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <use href="#spark" transform="translate(47 50)" fill="#ffb526"/>
+  <use href="#spark" transform="translate(206 24) scale(.8)" fill="#a681ff"/>
+  <use href="#spark" transform="translate(165 23) scale(.68)" fill="#ffb52c"/>
+  <use href="#spark" transform="translate(224 112) scale(.86)" fill="#ffbd25"/>
+  <use href="#spark" transform="translate(48 95) scale(.58)" fill="#ad83fb"/>
+  <circle cx="63" cy="27" r="3.2" fill="white"/><circle cx="236" cy="54" r="3.5" fill="#fff"/>
+</svg>

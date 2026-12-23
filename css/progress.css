@@ -1,0 +1,138 @@
+/* Statistik und gezieltes Training */
+.dashboard {
+  max-width: 1080px;
+  margin-inline: auto;
+  font-variant-numeric: tabular-nums;
+  --gap: clamp(14px, 1.65vw, 22px);
+}
+.dashboard h1 { outline: none; }
+.dashboard h2 { font-size: 1.33rem; letter-spacing: -.025em; }
+.dashboard .game-panel { border-radius: var(--radius); }
+.dashboard small, .dashboard p { color: var(--muted); font-weight: 680; }
+.dashboard small { display: block; font-size: .86rem; }
+.dashboard strong { font-weight: 890; }
+.dashboard ul { list-style: none; padding: 0; margin: 0; }
+.metrics, .stat-columns, .stat-side { display: grid; gap: var(--gap); }
+.metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: var(--gap); }
+.metric {
+  padding: 20px 21px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 10px;
+  font-size: 1rem;
+  font-weight: 850;
+}
+.metric .icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  padding: 7px;
+  color: #6041d6;
+  background: #eae5ff;
+  stroke-width: 2.4;
+}
+.metric:nth-child(2) .icon { color: #1367c4; background: #dbecff; }
+.metric:nth-child(3) .icon { color: #d44423; background: #ffe3d7; fill: #ff9165; }
+.metric:nth-child(4) .icon { color: #ae6304; background: #ffefbf; fill: #ffcb4b; }
+.metric strong, .metric small { grid-column: 1 / -1; }
+.metric strong { font-size: clamp(1.7rem, 3vw, 2.25rem); letter-spacing: -.04em; font-weight: 960; margin-top: 8px; }
+.stat-columns { grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); align-items: start; }
+.stat-side { min-width: 0; }
+.breakdown, .record-panel, #practice-list { padding: 20px 25px 10px; }
+.breakdown h2, #practice-list h2 { margin-bottom: 6px; }
+.mode-result {
+  display: grid;
+  grid-template-columns: 58px minmax(135px, 1.45fr) minmax(45px, 1fr) 4.5rem 4.4rem;
+  align-items: center;
+  gap: 12px;
+  padding-block: 11px;
+}
+.mode-result + .mode-result, .dashboard li + li { border-top: 1px solid var(--line); }
+.mode-result img {
+  width: 100%; height: 44px;
+  background: var(--art);
+  object-fit: cover;
+  border-radius: 12px;
+}
+[data-theme="dark"] .mode-result img { background: var(--night); }
+.mode-result:hover, .practice-link:hover { color: var(--purple); }
+.mode-result > strong, .mode-time { text-align: right; }
+.mode-time { color: var(--muted); font-size: .9rem; }
+.rate-track { background: var(--line); height: 8px; border-radius: 6px; overflow: hidden; }
+.rate-track span { display: block; background: var(--purple); border-radius: inherit; height: 100%; }
+.record-panel p { margin: 7px 0 11px; font-size: .94rem; }
+#empty-records { display: block; margin: 20px auto; }
+#stat-records { max-height: 320px; overflow: auto; }
+.dashboard li, .practice-link { display: flex; align-items: center; gap: 14px; }
+.dashboard li { padding: 13px 0; }
+#stat-records li > strong { margin-left: auto; color: var(--purple); white-space: nowrap; }
+.practice-link { background: var(--panel); padding: 22px 18px; gap: 6px; }
+.practice-link img { object-fit: cover; width: 82px; height: 66px; margin-left: -9px; }
+.practice-link p { font-size: .93rem; margin-top: 3px; }
+.practice-link .icon { margin-left: auto; color: var(--purple); }
+.stat-help { font-size: .93rem; margin-top: 18px; }
+.stat-help summary { color: var(--purple); cursor: pointer; font-weight: 840; }
+.stat-help p { margin-top: 8px; max-width: 85ch; }
+.result-time { color: var(--purple); font-weight: 890; }
+#review-progress { color: var(--purple); font-weight: 800; font-size: .86rem; margin-top: 3px; }
+#fusion-time { margin: 10px 0; text-align: center; }
+
+.training-intro { justify-content: space-between; }
+.training-intro h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 960; }
+.training-intro img { width: 31%; height: auto; }
+.training-intro p { max-width: 58ch; }
+#practice-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#practice-mode {
+  height: 48px; padding: 0 14px;
+  border-radius: 14px; border: 1px solid var(--line);
+  background: var(--surface); font-weight: 820;
+}
+#practice-list { margin-top: var(--gap); }
+.practice-flag { flex: 0 0 52px; text-align: center; }
+.practice-flag img { display: block; width: 100%; height: 38px; object-fit: contain; filter: drop-shadow(0 1px 2px #20224d26); }
+.practice-steps { margin-left: auto; color: var(--muted); font-size: .9rem; display: flex; align-items: center; }
+.practice-steps i { height: 11px; width: 28px; border-radius: 6px; background: var(--line); margin-left: 5px; }
+.practice-steps i:first-child { margin-left: 16px; }
+.practice-steps .filled { background: var(--purple); }
+
+@media (max-width: 1040px) {
+  .metric { padding: 15px; font-size: .91rem; gap: 0 7px; }
+  .metric .icon { width: 31px; height: 31px; padding: 6px; }
+  .mode-result { grid-template-columns: 48px minmax(120px, 1fr) minmax(26px, .75fr) 4rem 4rem; gap: 8px; }
+  .mode-result img { height: 39px; }
+  .breakdown, .record-panel, #practice-list { padding: 17px 18px 6px; }
+}
+@media (max-width: 890px) {
+  .stat-columns { grid-template-columns: minmax(0, 1fr); }
+  .stat-side { grid-template-columns: 1fr 1fr; align-items: start; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .metric { padding: 15px 19px; }
+  .training-intro img { width: 24%; }
+}
+@media (max-width: 690px) {
+  .dashboard { --gap: 12px; }
+  .dashboard h2 { font-size: 1.15rem; }
+  .dashboard small { font-size: .78rem; }
+  .metric { padding: 12px; font-size: .82rem; gap: 0 5px; }
+  .metric .icon { width: 25px; height: 25px; padding: 4px; border-radius: 8px; }
+  .metric strong { margin-top: 5px; font-size: clamp(1.35rem, 6vw, 1.7rem); }
+  .stat-side { grid-template-columns: 1fr; }
+  .mode-result { grid-template-columns: 42px minmax(0, 1fr) auto; font-size: .92rem; gap: 0 10px; }
+  .mode-result img { width: 42px; height: 37px; border-radius: 9px; }
+  .mode-result img, .mode-result div { grid-row: span 2; }
+  .rate-track { display: none; }
+  .mode-time { grid-column: 3; font-size: .8rem; }
+  .training-intro img { display: none; }
+  .training-intro h2 { font-size: 1.38rem; }
+  #practice-mode, #practice-start { flex: 1 1 185px; height: 44px; }
+  #weak-countries li { display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; }
+  .practice-flag { grid-row: span 2; }
+  .practice-steps { font-size: .8rem; margin: 0; }
+  .practice-steps i { width: 17px; height: 8px; }
+}
+@media (max-width: 375px) {
+  .metric { padding: 10px; font-size: .77rem; }
+  .metric .icon { width: 22px; height: 22px; }
+  .metric small { font-size: .71rem; }
+}

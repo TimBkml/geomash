@@ -1,0 +1,258 @@
+/* Kopfzeile und Spielfeld der Kartenmodi */
+#quiz.map-mode {
+  max-width: 1176px;
+  --sea: #d7edff;
+  --water: #edf8ff;
+  --grid: #729ad542;
+  --muted-land: #c7d1df;
+  --border: #fff;
+  --land-0: #a4d6aa;
+  --land-1: #95d7bd;
+  --land-2: #c3dea3;
+  --land-3: #80cab1;
+  --land-4: #afdcbf;
+  --map-blue: #2874d6;
+}
+[data-theme="dark"] #quiz.map-mode {
+  --sea: #162640;
+  --water: #213958;
+  --grid: #96bbff27;
+  --muted-land: #43506b;
+  --border: #1d344c;
+  --land-0: #569f90;
+  --land-1: #478989;
+  --land-2: #74ac8c;
+  --land-3: #65b3a5;
+  --land-4: #609484;
+  --map-blue: #386fe0;
+}
+#map-help, #learn-random { min-height: 44px; padding: 0 14px; gap: 7px; font-size: .96rem; }
+#map-help .icon, #learn-random .icon { width: 19px; }
+.map-mode #round-panel { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(340px, 1fr); }
+.map-mode .progress-row { grid-area: 1 / 2; padding: 15px 26px 15px 8px; gap: 16px; }
+.map-mode #challenge {
+  grid-area: 1 / 1;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 26px;
+  min-height: 80px;
+  text-align: left;
+}
+.map-mode #question { font-size: 1.23rem; font-weight: 850; }
+[data-direction="locate"] #challenge { flex-wrap: wrap; align-content: center; row-gap: 2px; }
+[data-direction="locate"] #question { font-size: 1rem; color: var(--muted); font-weight: 760; }
+.map-mode #question-country { max-width: 100%; margin: 0; font-size: 1.66rem; }
+.map-mode #question-flag { order: -1; height: 54px; margin: 0; max-width: 27%; }
+.map-mode #flag-clue { margin: 0; color: var(--muted); font-size: .85rem; }
+#explorer, #map-frame, #learn-info, .map-mode .response-area { grid-column: 1 / -1; }
+#explorer {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 90px minmax(180px, 1fr) minmax(160px, 1fr) auto;
+  gap: 20px;
+  padding: 16px 26px;
+}
+#learn-flag { width: 100%; height: 58px; }
+#learn-role, #learn-continent { display: block; font-size: .87rem; color: var(--muted); font-weight: 770; }
+#learn-name, #learn-capital {
+  font-size: 1.35rem;
+  letter-spacing: -.025em;
+  font-weight: 930;
+  line-height: 1.25;
+  hyphens: auto;
+}
+.country-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--purple);
+  max-width: 100%;
+  border-radius: 6px;
+}
+.country-picker .icon { width: 18px; height: 18px; stroke-width: 2.8; }
+.country-picker:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* Die native Auswahlliste bleibt bedienbar, lange Namen dürfen im sichtbaren Text umbrechen. */
+#learn-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+#learn-select option { font-size: 1rem; font-weight: 700; color: var(--ink); background: var(--surface); }
+#learn-info, .map-mode .response-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 26px;
+}
+#learn-detail, #map-tip { font-size: .95rem; color: var(--muted); }
+#learn-zoom { font-weight: 860; color: var(--purple); min-height: 44px; margin-left: auto; flex: none; }
+#learn-zoom:hover { text-decoration: underline; }
+.map-mode .round-actions { margin: 0; flex: none; margin-left: auto; }
+.map-mode .round-actions:has(#feedback:not([hidden])) { flex: 1; }
+.map-mode #written-answer { flex: 1; margin: 0; max-width: 680px; }
+.map-mode #written-answer:has(input:disabled) { display: none; }
+
+/* Land, Wasser und Markierungen, unabhängig vom Zoom gezeichnete Konturen */
+#map-frame {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, var(--water), var(--sea));
+  height: clamp(365px, min(49vw, 56vh), 570px);
+}
+#world-map {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#world-map:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+#world-map:active, #world-map:active * { cursor: grabbing; }
+.land, .graticule { vector-effect: non-scaling-stroke; stroke-width: .8px; stroke-linejoin: round; }
+.graticule { fill: none; stroke: var(--grid); pointer-events: none; }
+.land { fill: var(--muted-land); stroke: var(--border); pointer-events: visibleFill; }
+#explorer:has(#learn-flag[hidden]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+@media (max-width: 640px) {
+  #explorer:has(#learn-flag[hidden]) .explore-country { grid-column: 1 / 3; }
+}
+.land.active[data-tone="0"] { fill: var(--land-0); }
+.land.active[data-tone="1"] { fill: var(--land-1); }
+.land.active[data-tone="2"] { fill: var(--land-2); }
+.land.active[data-tone="3"] { fill: var(--land-3); }
+.land.active[data-tone="4"] { fill: var(--land-4); }
+.land.pickable, .map-markers g { cursor: pointer; }
+.map-markers g.cluster { cursor: zoom-in; }
+.map-markers .hit-area { fill: transparent; }
+.map-markers .marker { fill: var(--map-blue); stroke: #fff; stroke-width: 1.6px; }
+.map-markers text { fill: white; font-size: 11px; font-weight: 950; pointer-events: none; }
+.map-pins .pin, .map-markers .marker { filter: drop-shadow(0 1px 2px #1a336453); }
+.pin path { stroke: white; stroke-width: 1.5px; }
+.pin circle { fill: white; }
+.land.active.target, .pin.target, .map-markers g.selected .marker { fill: #7048ed; }
+.land.active.right, .pin.right { fill: #039760; }
+.land.active.wrong, .pin.wrong { fill: #e24658; }
+.pin.cursor { fill: #f58720; }
+@media (hover: hover) {
+  .land.pickable:not(.target):hover, .map-markers g:hover .marker { fill: #9474fa; }
+}
+
+/* Die Bedienelemente liegen außerhalb der beweglichen SVG-Gruppe. */
+.map-buttons, #map-points, #map-tooltip {
+  position: absolute;
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: 0 3px 12px #11285e1f, 0 1px 3px #11285e16;
+}
+.map-buttons { top: 16px; right: 16px; display: flex; flex-direction: column; padding: 3px; }
+.map-buttons button { width: 40px; height: 39px; display: grid; place-items: center; border-radius: 10px; }
+.map-buttons button:focus-visible { outline-offset: -2px; }
+.map-buttons .icon { width: 20px; }
+.map-buttons button:hover, #map-points:hover { background: var(--lavender); color: var(--purple); }
+#map-points {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  left: 16px;
+  bottom: 16px;
+  padding: 0 13px;
+  min-height: 39px;
+  font-size: .87rem;
+  font-weight: 840;
+  color: var(--muted);
+}
+#map-points .icon { width: 18px; }
+#map-points[aria-pressed="true"] { color: var(--ink); }
+#map-points[aria-pressed="true"] .icon { color: var(--map-blue); stroke-width: 2.5; }
+#map-tooltip {
+  background: #1b2041;
+  color: #fff;
+  padding: 6px 12px;
+  font-size: .88rem;
+  font-weight: 820;
+  pointer-events: none;
+  max-width: 94%;
+  width: max-content;
+  border-radius: 10px;
+}
+#map-dialog {
+  width: min(510px, calc(100vw - 32px));
+  max-height: 92dvh;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 22px;
+  color: var(--ink);
+}
+#map-dialog::backdrop { background: #1715387a; }
+#map-dialog p { margin: 14px 0; color: var(--muted); }
+#map-dialog button { margin: 20px 0 4px auto; }
+[data-direction="capitals"] #question-flag { height: clamp(60px, 10vh, 105px); }
+[data-direction="capitals"] #question { font-size: 1.14rem; }
+[data-direction="capitals"] #question-country { font-size: 1.85rem; max-width: 78%; }
+
+@media (max-width: 920px) {
+  .map-mode .progress-row { gap: 12px; padding-right: 20px; }
+  .map-mode #challenge { padding-inline: 20px; }
+  #explorer { padding-inline: 18px; grid-template-columns: 74px 1.1fr 1fr auto; gap: 14px; }
+  #learn-random, #map-help { padding: 0; width: 44px; }
+  #learn-random span, #map-help span { display: none; }
+  #learn-name, #learn-capital { font-size: 1.15rem; }
+  .explore-country, .explore-city { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 780px) {
+  .map-mode #round-panel { grid-template-columns: minmax(0, 1fr); }
+  .map-mode .progress-row { grid-area: auto; padding: 13px 18px 0; }
+  .map-mode #challenge { grid-area: auto; min-height: 65px; padding: 10px 18px 12px; }
+  .map-mode #question { font-size: 1.08rem; }
+  [data-direction="locate"] #question { font-size: .92rem; }
+  .map-mode #question-country { font-size: 1.34rem; }
+  .map-mode #flag-clue { flex-basis: 100%; }
+  [data-direction="hybrid"] #challenge { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; }
+  [data-direction="hybrid"] #question-flag { grid-row: 1 / 3; width: 80px; max-width: 100%; }
+  #map-frame { height: clamp(328px, 63vw, 430px); }
+  .map-buttons { top: 10px; right: 10px; flex-direction: row; }
+  #map-points { left: 10px; bottom: 10px; }
+  #learn-info, .map-mode .response-area { gap: 9px; padding: 10px 15px 12px; }
+  #map-tip, #learn-detail { font-size: .85rem; }
+  .map-mode #reveal { padding: 0 6px; font-size: .88rem; gap: 4px; }
+}
+@media (max-width: 640px) {
+  .map-mode .game-tools { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  #map-help, #learn-random { min-height: 40px; width: 40px; border-radius: 11px; }
+  #explorer { padding: 12px 14px; grid-template-columns: 65px minmax(0, 1fr) 40px; gap: 4px 12px; }
+  #learn-flag { height: 45px; }
+  #learn-continent, #learn-role { font-size: .8rem; }
+  #learn-name { font-size: 1.08rem; }
+  #learn-random { grid-area: 1 / 3; }
+  .explore-city { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 7px; }
+  #learn-capital { font-size: 1.05rem; }
+  #learn-info, .map-mode[data-direction="name"] .response-area { flex-wrap: wrap; }
+  #learn-zoom { font-size: .9rem; min-height: 36px; }
+  #learn-info { gap: 1px 12px; }
+  .map-mode #written-answer { flex-basis: 100%; }
+  .map-mode .response-area { row-gap: 2px; }
+  #map-points { font-size: .81rem; }
+  .map-mode #question { font-size: 1rem; }
+  .map-mode #challenge { gap: 3px 8px; padding: 8px 14px 11px; }
+  .map-mode .progress-row { padding-inline: 14px; }
+  [data-direction="locate"] #question { font-size: .86rem; }
+  #map-dialog { padding: 17px; font-size: .94rem; }
+  #map-tip { font-size: .8rem; line-height: 1.3; }
+  .map-mode #reveal { flex-direction: column; font-size: .79rem; }
+  .map-mode #flag-note { font-size: .8rem; }
+  [data-direction="capitals"] #answer-options { grid-template-columns: 1fr; gap: 10px; }
+  [data-direction="capitals"] #question-country { font-size: 1.38rem; max-width: 90%; }
+  [data-direction="capitals"] #question { font-size: 1rem; }
+  [data-direction="capitals"] #question-flag { height: 60px; margin-top: 9px; }
+}
+@media (max-width: 479px) {
+  .map-mode #configure-round { width: 40px; }
+  .map-mode #configure-round .icon { width: 20px; }
+  .map-mode #current-region { display: none; }
+  #map-frame { height: clamp(288px, 41svh, 370px); }
+}
+@media (max-width: 359px) {
+  #explorer { padding-inline: 10px; grid-template-columns: 52px minmax(0, 1fr) 40px; gap: 5px 8px; }
+  #learn-name { font-size: .99rem; }
+}

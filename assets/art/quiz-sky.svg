@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 246" fill="none">
+  <defs>
+    <path id="cloud" d="M0 33q1-12 16-12C18 8 26 0 40 0s22 7 26 18q20-3 23 15Z"/>
+    <path id="star" d="M0-12Q2-2 10 0 2 2 0 12-2 2-10 0-2-2 0-12Z"/>
+  </defs>
+  <g fill="#fff">
+    <use href="#cloud" transform="translate(-19 122) scale(1.38)" opacity=".55"/>
+    <use href="#cloud" transform="translate(192 67) scale(.71)" opacity=".82"/>
+    <use href="#cloud" transform="translate(827 60) scale(1.31)" opacity=".66"/>
+    <use href="#cloud" transform="translate(658 177) scale(.8)" opacity=".85"/>
+    <use href="#star" transform="translate(280 142) scale(.73)"/>
+    <use href="#star" transform="translate(800 42) scale(.63)"/>
+  </g>
+  <g fill="#ffb835">
+    <use href="#star" transform="translate(88 64)"/>
+    <use href="#star" transform="translate(243 204) scale(.83)"/>
+    <use href="#star" transform="translate(852 185)"/>
+    <circle cx="693" cy="111" r="3"/>
+  </g>
+  <path d="M-8 230c65-33 158 3 158-36 0-31-54 1-19 17s69-16 82-45M745 144c-31 45 11 67 21 41s-40-26-16 19c13 24 76 31 94 52" stroke="#9580ed" stroke-opacity=".62" stroke-width="2.6" stroke-dasharray="5 8" stroke-linecap="round"/>
+  <g transform="translate(185 130) rotate(-7) scale(.76)" stroke-linejoin="round" stroke-width="2">
+    <path d="M0 15 73 0 28 31Z" fill="#a28dff" stroke="#a28dff"/>
+    <path d="m27 30 1 19 14-9L73 0Z" fill="#502fcf" stroke="#502fcf"/>
+    <path d="M28 49 34 31 73 0 27 30Z" fill="#c6bcff" stroke="#c6bcff"/>
+    <path d="M34 31 73 0 54 54Z" fill="#7554ed" stroke="#7554ed"/>
+  </g>
+  <g transform="translate(752 109) rotate(13)">
+    <path d="M-25-3a25 25 0 1 1 50 0C25 12 4 41 0 41S-25 12-25-3Z" fill="#805def"/>
+    <path d="M-17-9q3-10 13-11" stroke="#bcadff" stroke-width="4" stroke-linecap="round"/>
+    <circle cy="-3" r="10" fill="white"/>
+  </g>
+</svg>
